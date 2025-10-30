@@ -1,0 +1,20 @@
+{
+  "name": "task-tracker-be",
+  "version": "1.0.0",
+  "description": "this is RESTful API can CRUD task",
+  "main": "server.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node src/server.js",
+    "lint": "eslint ./src",
+    "lint:fix": "eslint ./src --fix"
+  },
+  "author": "mbredetss",
+  "license": "ISC",
+  "devDependencies": {
+    "@eslint/js": "^9.38.0",
+    "eslint": "^9.38.0",
+    "eslint-config-dicodingacademy": "^0.9.5",
+    "globals": "^16.4.0"
+  }
+}
