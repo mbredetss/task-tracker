@@ -62,6 +62,7 @@ const server = http.createServer((req, res) => {
           });
 
           res.statusCode = 201;
+          res.statusCode = 201;
           res.end(JSON.stringify({
             status: 'success',
             message: 'Task added successfully',
@@ -71,6 +72,9 @@ const server = http.createServer((req, res) => {
     } else if (method === 'PUT') {
       let body = '';
 
+      req.on('data', (chunk) => {
+        body += chunk.toString();
+      });
       req.on('data', (chunk) => {
         body += chunk.toString();
       });
@@ -87,8 +91,6 @@ const server = http.createServer((req, res) => {
             message: 'ID data is required!'
           }));
         } else {
-
-
           const index = tasks.findIndex((task) => task.id == id);
 
           if (index === -1) {
@@ -102,6 +104,12 @@ const server = http.createServer((req, res) => {
             const newStatus = status ? status : tasks[index].status;
             const updatedAt = new Date().toISOString();
 
+            tasks[index] = {
+              ...tasks[index],
+              description: newDescription,
+              status: newStatus,
+              updatedAt,
+            };
             tasks[index] = {
               ...tasks[index],
               description: newDescription,
