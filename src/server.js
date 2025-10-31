@@ -75,9 +75,6 @@ const server = http.createServer((req, res) => {
       req.on('data', (chunk) => {
         body += chunk.toString();
       });
-      req.on('data', (chunk) => {
-        body += chunk.toString();
-      });
 
       req.on('end', () => {
         const data = JSON.parse(body);
