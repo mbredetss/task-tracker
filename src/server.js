@@ -45,7 +45,7 @@ const server = http.createServer((req, res) => {
           res.statusCode = 400;
           res.end(JSON.stringify({
             status: 'fail',
-            message: 'Task title data is required!'
+            message: 'Task description is required'
           }));
         } else {
           const id = tasks.length == 0 ? 1 : tasks.length + 1;
@@ -61,7 +61,7 @@ const server = http.createServer((req, res) => {
             updatedAt,
           });
 
-          res.statusCode = 200;
+          res.statusCode = 201;
           res.end(JSON.stringify({
             status: 'success',
             message: 'Task added successfully',
@@ -71,13 +71,9 @@ const server = http.createServer((req, res) => {
     } else if (method === 'PUT') {
       let body = '';
 
-      try {
-        req.on('data', (chunk) => {
-          body += chunk.toString();
-        });
-      } catch (e) {
-        console.error(`Update Error: ${e}`);
-      }
+      req.on('data', (chunk) => {
+        body += chunk.toString();
+      });
 
       req.on('end', () => {
         const data = JSON.parse(body);
@@ -90,33 +86,35 @@ const server = http.createServer((req, res) => {
             status: 'fail',
             message: 'ID data is required!'
           }));
-        }
-
-        const index = tasks.findIndex((task) => task.id == id);
-
-        if (index === -1) {
-          res.statusCode = 404;
-          res.end(JSON.stringify({
-            status: 'fail',
-            message: 'ID not found!'
-          }));
         } else {
-          const newDescription = description ? description : tasks[index].description;
-          const newStatus = status ? status : tasks[index].status;
-          const updatedAt = new Date().toISOString();
 
-          tasks[index] = {
-            ...tasks[index],
-            description: newDescription,
-            status: newStatus,
-            updatedAt,
-          };
 
-          res.statusCode = 200;
-          res.end(JSON.stringify({
-            status: 'success',
-            message: 'Task title updated successfully!',
-          }));
+          const index = tasks.findIndex((task) => task.id == id);
+
+          if (index === -1) {
+            res.statusCode = 404;
+            res.end(JSON.stringify({
+              status: 'fail',
+              message: 'ID not found!'
+            }));
+          } else {
+            const newDescription = description ? description : tasks[index].description;
+            const newStatus = status ? status : tasks[index].status;
+            const updatedAt = new Date().toISOString();
+
+            tasks[index] = {
+              ...tasks[index],
+              description: newDescription,
+              status: newStatus,
+              updatedAt,
+            };
+
+            res.statusCode = 200;
+            res.end(JSON.stringify({
+              status: 'success',
+              message: 'Task updated successfully!',
+            }));
+          }
         }
       });
     } else if (method === 'DELETE') {
@@ -136,7 +134,8 @@ const server = http.createServer((req, res) => {
           res.end(JSON.stringify({
             status: 'fail',
             message: 'ID not found!',
-          }));                    } else {
+          }));
+        } else {
           tasks.splice(index, 1);
 
           res.statusCode = 200;
