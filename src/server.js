@@ -152,6 +152,14 @@ const server = http.createServer((req, res) => {
       }
     }
     break;
+
+    default:
+      res.statusCode = 404;
+      res.end(JSON.stringify({
+        status: 'fail', 
+        message: 'Not Found'
+      }));
+      break;
   }
 });
 
